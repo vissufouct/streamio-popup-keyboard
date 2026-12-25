@@ -1,0 +1,6 @@
+{
+  "name": "Stremio TV Keyboard Studio",
+  "description": "Design, simulate, and export an internal popup TV remote keyboard plugin for Stremio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
