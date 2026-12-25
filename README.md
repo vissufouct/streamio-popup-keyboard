@@ -1,16 +1,17 @@
 # Stremio TV Keyboard
 
-An internal, TV-remote D-pad navigable popup on-screen keyboard for Stremio that automatically opens whenever you click or focus a text box—complete with a dedicated **Paste** key, QWERTY / ABC TV Grid layouts, symbols, international accents, and React-safe input handling.
+An internal, TV-remote D-pad navigable popup on-screen keyboard for Stremio that automatically opens whenever you click or focus a text box—complete with a dedicated **Paste** key (`Ctrl+V`), QWERTY / ABC TV Grid layouts, URL symbols, international accents, and React-safe input handling.
 
-> **Important Note on Official Stremio Desktop:**  
-> Official Stremio Desktop's **Add Addon** box only accepts Stremio Addon SDK `manifest.json` data feeds (catalogs, metadata, streams) and cannot inject UI elements like a popup keyboard. To use an internal popup keyboard on a TV, install this plugin in **Stremio Enhanced** (desktop client) or **Stremio Web** (`web.stremio.com`).
+> **Important Note About the Stremio Addons Catalog (`manifest.json`) Form:**  
+> The Stremio Community Addons catalog form (`Manifest URL: https://example.com/manifest.json`) is strictly for **Stremio Addon SDK** data addons (catalogs, metadata, streams, subtitles). Stremio addons cannot inject UI widgets or popup keyboards into official Stremio Desktop, so a UI keyboard cannot be published through a `manifest.json` addon form.  
+> To publish this plugin so anyone can install it with one click inside Stremio on a TV, submit it to the **Stremio Enhanced Registry** (`REVENGE977/stremio-enhanced-registry`) below.
 
 ---
 
 ## Copy-Paste Direct Links
 
 ### Hosted App Links
-Copy and paste these links directly (ensure the app is shared publicly first):
+Copy and paste these links directly (click **Share** in AI Studio to ensure public access):
 
 **Stremio Enhanced Plugin (`.plugin.js`):**
 ```text
@@ -26,32 +27,50 @@ https://ais-pre-cr5b2g77zq6l6r62obygck-154920189073.europe-west3.run.app/stremio
 Replace `<YOUR_USERNAME>` and `<YOUR_REPO>` with your public GitHub repository details:
 
 ```text
-https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/main/public/stremio-tv-keyboard.plugin.js
+https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/refs/heads/main/stremio-tv-keyboard.plugin.js
 ```
 
 ---
 
-## Installation Instructions
+## Submitting to the Stremio Enhanced Marketplace Registry
+
+Because this is a desktop UI plugin (`.plugin.js`), submit it to the official **Stremio Enhanced Registry**:
+
+1. Push this repository to a **public GitHub repository** (`https://github.com/<YOUR_USERNAME>/<YOUR_REPO>`).
+2. Optional: Update `@updateUrl` at the top of `stremio-tv-keyboard.plugin.js` to your GitHub raw link.
+3. Fork [REVENGE977/stremio-enhanced-registry](https://github.com/REVENGE977/stremio-enhanced-registry) on GitHub.
+4. Open `registry.json` and add the following object to the `plugins` array (replacing `<YOUR_USERNAME>` and `<YOUR_REPO>`):
+
+```json
+{
+  "name": "Stremio TV Popup Keyboard",
+  "author": "<YOUR_USERNAME>",
+  "description": "Internal TV-remote D-pad popup on-screen keyboard with Paste support whenever you click or focus a text box in Stremio.",
+  "version": "1.0.0",
+  "repo": "https://github.com/<YOUR_USERNAME>/<YOUR_REPO>",
+  "download": "https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/refs/heads/main/stremio-tv-keyboard.plugin.js"
+}
+```
+
+5. Open a Pull Request to `REVENGE977/stremio-enhanced-registry`. Once merged, your keyboard will appear inside Stremio Enhanced's built-in plugin marketplace.
+
+---
+
+## Local Installation Instructions
 
 ### Option 1: Stremio Enhanced (Recommended for TV Desktop)
 
-1. Download `public/stremio-tv-keyboard.plugin.js` (or open the direct link above and press `Ctrl+S` to save it).
+1. Download `stremio-tv-keyboard.plugin.js` from this repository (or the hosted link above).
 2. Open **Stremio Enhanced** on your TV PC.
 3. Go to **Settings → Plugins** and click **Open Plugins Folder**.
 4. Copy `stremio-tv-keyboard.plugin.js` into the plugins folder.
-5. Enable **Stremio TV Popup Keyboard** in Settings and restart Stremio Enhanced.
-6. Click or focus any search box or text input—the internal keyboard will pop up automatically.
+5. Enable **Stremio TV Popup Keyboard** and restart Stremio Enhanced.
 
 ### Option 2: Stremio Web (`web.stremio.com`) with Tampermonkey / Violentmonkey
 
 1. Install **Tampermonkey** or **Violentmonkey** in Chrome, Edge, Brave, or Firefox on your TV PC.
-2. Open the userscript link above (or open `public/stremio-tv-keyboard.user.js` and click **Raw** on GitHub).
-3. Click **Install** when prompted by your userscript manager.
-4. Visit `https://web.stremio.com/` and click the search bar to open the keyboard.
-
-### Option 3: Customizing Before Exporting
-
-You can also open the **Stremio TV Keyboard Studio** web app to customize the keyboard layout (`QWERTY` or `ABC Grid`), key size, placement (`Bottom Dock` or `Floating`), color theme, international accents, and download a custom `.plugin.js`, `.user.js`, or Chrome/Edge Manifest V3 extension package.
+2. Open the `.user.js` link above and click **Install**.
+3. Visit `https://web.stremio.com/` and click any text box to open the popup keyboard.
 
 ---
 
@@ -59,8 +78,8 @@ You can also open the **Stremio TV Keyboard Studio** web app to customize the ke
 
 | Remote / Key | Action |
 | --- | --- |
-| **Arrow Keys (D-Pad)** | Move focus across keys (with optional edge wrap-around) |
+| **Arrow Keys (D-Pad)** | Move focus across keys (with edge wrap-around) |
 | **Enter / OK** | Type selected key or trigger action |
-| **Paste** | Read clipboard and paste into the active text box (`Ctrl+V` equivalent) |
+| **Paste** | Read clipboard and paste into the active text box (`Ctrl+V`) |
 | **Back / Escape** | Close the popup keyboard |
 | **?123 / ÁÑÇ** | Switch between letters, URL/number symbols, and international accents |

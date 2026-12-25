@@ -1,16 +1,10 @@
-// ==Plugin==
-// @name Stremio TV Popup Keyboard
-// @version 1.0.0
-// @author Stremio TV Keyboard Studio
-// @description Internal D-pad navigable popup on-screen keyboard that opens whenever you click or focus a text box in Stremio.
-// @setting layout | select | Keyboard Layout | qwerty | Choose between QWERTY and ABC TV Grid
-// @setting position | select | Position | bottom-dock | Bottom Dock or Floating near active input
-// @setting scale | select | Key Size | tv-standard | Compact, TV Standard, or Extra Large
-// @setting theme | select | Color Theme | stremio-violet | Visual theme matching Stremio
-// @setting wrapNavigation | toggle | Wrap D-Pad Edges | true | Wrap cursor around opposite edges
-// @setting autoHideOnSubmit | toggle | Auto-Hide on Search | true | Close keyboard when pressing Search
-// @setting soundEnabled | toggle | Key Click Sound | true | Subtle audio click on navigation and typing
-// ==/Plugin==
+/**
+ * @name Stremio TV Popup Keyboard
+ * @description Internal D-pad navigable popup on-screen keyboard with Paste support whenever you click or focus a text box in Stremio.
+ * @updateUrl https://ais-pre-cr5b2g77zq6l6r62obygck-154920189073.europe-west3.run.app/stremio-tv-keyboard.plugin.js
+ * @version 1.0.0
+ * @author Stremio TV Keyboard Studio
+ */
 
 (function () {
   'use strict';
